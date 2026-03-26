@@ -2,71 +2,122 @@
 
 ## 1. Fundamentos del SCP
 
-El **Stellar Consensus Protocol (SCP)** se basa en el modelo de *Federated Byzantine Agreement (FBA)* y se sustenta en cuatro pilares fundamentales:
+El **Stellar Consensus Protocol (SCP)**, implementado en la red Stellar, se basa en el modelo de *Federated Byzantine Agreement (FBA)*. Este enfoque permite alcanzar consenso sin necesidad de una autoridad central, mediante la federación de confianza entre nodos.
+
+SCP se sustenta en cuatro pilares fundamentales:
 
 - **Control Descentralizado**:  
-  Cada nodo decide con qué otros nodos confiar, formando *quorum slices* que se federan para alcanzar consenso sin necesidad de una autoridad central.
+  Cada nodo decide en quién confiar, formando *quorum slices* que permiten un consenso distribuido.
 
 - **Baja Latencia**:  
-  SCP permite tiempos de confirmación de 3–5 segundos, lo que lo hace adecuado para aplicaciones financieras y pagos en tiempo real.
+  El protocolo logra confirmaciones en aproximadamente 3–5 segundos, ideal para sistemas financieros.
 
 - **Confianza Flexible**:  
-  Los nodos pueden elegir dinámicamente sus pares de confianza, lo que otorga adaptabilidad frente a cambios en la red.
+  Los nodos pueden modificar dinámicamente sus relaciones de confianza.
 
 - **Seguridad Asintótica**:  
-  El protocolo garantiza que, mientras más nodos honestos participen, más difícil será para actores maliciosos comprometer el consenso.
+  A mayor número de nodos honestos, mayor resistencia frente a ataques.
 
-Estos pilares interactúan para lograr un equilibrio entre eficiencia, seguridad y descentralización, diferenciando a SCP de otros mecanismos como PoW y PoS.
+Estos pilares permiten a SCP ofrecer un equilibrio entre eficiencia, seguridad y descentralización.
 
 ---
 
 ## 2. Análisis de Quorum Slices
 
-Los **Quorum Slices** son subconjuntos de nodos que un participante considera suficientes para alcanzar consenso. Al federarse, estos slices forman el **quórum global**, asegurando que las decisiones no dependan de un único grupo centralizado.
+Los **quorum slices** son subconjuntos de nodos que cada participante considera suficientes para validar una decisión. La unión de estos subconjuntos forma el **quórum global**, permitiendo alcanzar consenso distribuido.
 
-- **Prevención de Centralización**:  
-  Al distribuir la confianza entre múltiples slices, SCP evita que un solo actor concentre el poder de validación.
+- **Prevención de centralización**:  
+  La confianza se distribuye entre múltiples nodos.
 
-- **Proceso de Votación**:  
-  Cada nodo vota dentro de su slice, y las decisiones se propagan hasta que se alcanza un acuerdo global.
+- **Proceso de votación**:  
+  Los nodos intercambian mensajes hasta alcanzar acuerdo.
 
-- **Diferencia Operativa**:  
-  Un *Quorum* es el conjunto global necesario para consenso, mientras que un *Quorum Slice* es la perspectiva local de cada nodo.
+- **Diferencia operativa**:  
+  Un *quórum* es global, mientras que un *quorum slice* es local.
 
 ---
 
-## 3. Comparativa Técnica con PoW y PoS
+## 3. Simulación del consenso
 
-| Mecanismo           | Consumo Energético              | Velocidad de Confirmación | Finalidad (Finality)                                |
-|--------------------|--------------------------------|---------------------------|----------------------------------------------------|
-| SCP (Stellar)      | Muy bajo (no requiere minería) | 3–5 segundos              | Finalidad rápida y determinística                  |
-| PoW (Bitcoin)      | Muy alto (≈ 120 TWh/año)       | 10–60 minutos             | Probabilística, múltiples confirmaciones           |
-| PoS (Ethereum 2.0) | Bajo–medio                     | 12–15 segundos            | Más rápida que PoW, depende de validadores         |
+Para comprender el funcionamiento del SCP, se utilizó una simulación de votación federada donde múltiples nodos interactúan mediante relaciones de confianza.
+
+---
+
+### Figura 1: Consenso alcanzado
+
+<img width="1352" height="928" alt="image" src="https://github.com/user-attachments/assets/4579d2f0-79e7-4a04-a387-0c30620fb08f" />
+
+**Descripción:**  
+En esta figura se observa un escenario donde los nodos principales (Alice, Bob y Chad) han alcanzado consenso sobre una misma decisión. Los nodos aparecen en color verde, indicando estado de confirmación.
+
+**Análisis:**
+
+- Existe una **intersección de quorum slices (quorum intersection)**  
+- Los nodos han convergido a un acuerdo global  
+- El sistema demuestra estabilidad y consistencia  
+
+ Este escenario representa el funcionamiento ideal del SCP.
+
+---
+
+### Figura 2: Proceso de votación en curso
+
+<img width="1352" height="928" alt="image" src="https://github.com/user-attachments/assets/72303f4f-13d4-41e5-9bd0-1d742fb2b4d2" />
+
+**Descripción:**  
+En esta figura se muestra una fase intermedia del consenso. Los nodos aparecen en estado “Accepted” (color azul), lo que indica que aún no se ha alcanzado una confirmación global.
+
+**Análisis:**
+
+- Los mensajes se encuentran en propagación  
+- Existen posibles conflictos o interrupciones  
+- No todos los nodos participan en el mismo quorum  
+
+ Este escenario evidencia que el consenso en SCP es un proceso iterativo.
+
+---
+
+### Interpretación general
+
+Las simulaciones muestran cómo el consenso evoluciona desde una fase inicial de aceptación hasta una confirmación global, dependiendo de la intersección de los quorum slices y la correcta distribución de confianza.
+
+---
+
+## 4. Comparativa Técnica con PoW y PoS
+
+| Mecanismo           | Consumo Energético              | Velocidad de Confirmación | Finalidad (Finality)                |
+|--------------------|--------------------------------|---------------------------|------------------------------------|
+| SCP (Stellar)      | Muy bajo (no requiere minería) | 3–5 segundos              | Determinística                     |
+| PoW (Bitcoin)      | Muy alto                       | 10–60 minutos             | Probabilística                     |
+| PoS (Ethereum 2.0) | Bajo–medio                     | 12–15 segundos            | Semi-determinística                |
 
 **Conclusión técnica:**  
-SCP supera a PoW y PoS en velocidad y eficiencia energética, aunque su seguridad depende de la correcta configuración de los quorum slices.
+SCP ofrece ventajas significativas en eficiencia energética y velocidad, aunque su seguridad depende de la adecuada configuración de los quorum slices.
 
 ---
 
-## 4. Limitaciones y Factibilidad
+## 5. Limitaciones y Factibilidad
 
-### Limitaciones reales
+### Limitaciones
 
-- Dependencia de nodos de confianza:  
-  Si los quorum slices están mal configurados, puede haber riesgos de centralización.
-
-- Menor adopción que PoW/PoS:  
-  SCP es menos conocido en comparación con Bitcoin o Ethereum.
+- Dependencia en la configuración de confianza  
+- Riesgos de centralización  
+- Menor adopción comparado con otros modelos  
 
 ### Factibilidad
 
-- SCP es ideal para **redes de pagos internacionales** y **sistemas financieros** que requieren baja latencia.
+SCP es especialmente adecuado para:
 
-- Ejemplo:  
-  Stellar se utiliza para transferencias transfronterizas rápidas y de bajo costo.
+- Sistemas de pagos internacionales  
+- Transferencias rápidas y de bajo costo  
+- Infraestructura financiera digital  
 
 ---
 
-## 5. Conclusiones
+## 6. Conclusiones
 
-El SCP ofrece una alternativa sólida frente a PoW y PoS, destacando por su rapidez y bajo consumo energético.  Su principal reto es la correcta configuración de los quorum slices para evitar riesgos de centralización.  En aplicaciones financieras y de pagos globales, SCP resulta una opción altamente factible.
+El SCP representa una solución innovadora para el consenso distribuido, destacando por su rapidez, eficiencia energética y flexibilidad.
+
+Las simulaciones analizadas permiten comprender cómo la red alcanza consenso mediante la interacción de quorum slices, evidenciando tanto su robustez como sus posibles riesgos.
+
+Su correcta implementación lo convierte en una alternativa viable para aplicaciones financieras globales.
